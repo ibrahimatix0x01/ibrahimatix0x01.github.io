@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Static asset origin</title>
+<style>body{font:16px/1.6 system-ui;padding:40px;max-width:720px;margin:auto;color:#222}
+code{background:#f0f0f0;padding:2px 6px;border-radius:3px;word-break:break-all}
+a.btn{display:inline-block;background:#1f6feb;color:#fff;padding:12px 22px;border-radius:6px;
+text-decoration:none;font-weight:600;margin:10px 0}
+.muted{color:#666;font-size:14px}</style></head><body>
+<h2>Static asset origin</h2>
+<p>This page exists to serve static JavaScript from a fixed HTTPS origin, and to navigate to a
+URL supplied in the query string so that this origin is sent as the <code>Referer</code>.</p>
+<div id="out"><p class="muted">Append <code>?u=https://…</code> to this URL.</p></div>
+<p class="muted">Navigation happens only when you click. Only <code>https://</code> destinations
+are accepted.</p>
+<script>
+(function(){
+  var u = new URLSearchParams(location.search).get('u') || '';
+  var out = document.getElementById('out');
+  if (!u) return;
+  if (u.slice(0,8) !== 'https://') {
+    out.innerHTML = '<p>Refused: only https:// destinations are accepted.</p>';
+    return;
+  }
+  var a = document.createElement('a');
+  a.className = 'btn'; a.href = u; a.textContent = 'Continue';
+  var p = document.createElement('p'); p.className = 'muted';
+  p.appendChild(document.createTextNode('Destination: '));
+  var c = document.createElement('code'); c.textContent = u; p.appendChild(c);
+  out.innerHTML = ''; out.appendChild(p); out.appendChild(a);
+})();
+</script>
+</body></html>
